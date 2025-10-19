@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Cadastrar Paciente{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:720px; margin:auto">
+    <h2>Cadastrar Paciente</h2>
+    <form method="post" class="card" style="margin-top:8px; display:flex; flex-direction:column; gap:8px">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div style="display:flex; gap:8px;">
+            <button type="submit">Salvar</button>
+            <a href="{% url 'listar_pacientes' %}" style="align-self:center; color:var(--muted); text-decoration:none">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

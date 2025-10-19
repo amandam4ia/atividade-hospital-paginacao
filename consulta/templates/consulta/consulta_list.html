@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Consultas{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Consultas</h2>
+    <div class="form-row" style="margin-bottom:12px">
+        <form method="get" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+            <input type="text" name="nome_paciente" placeholder="Nome do paciente" value="{{ nome_paciente }}">
+            <input type="date" name="data_inicio" value="{{ data_inicio }}">
+            <input type="date" name="data_fim" value="{{ data_fim }}">
+            <button type="submit">Filtrar</button>
+            <a href="{% url 'listar_pacientes' %}" style="margin-left:8px; color:var(--muted); text-decoration:none">Limpar</a>
+        </form>
+    </div>
+
+    <div class="card">
+        {% if page_obj.object_list %}
+            {% for consulta in page_obj.object_list %}
+                <div class="list-item">
+                    <div><strong>Paciente:</strong> {{ consulta.paciente.nome }}</div>
+                    <div class="muted">Médico: {{ consulta.medico.nome }} — {{ consulta.data_hora|date:"d/m/Y H:i" }}</div>
+                    <div>{{ consulta.motivo }}</div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="muted">Nenhuma consulta encontrada.</p>
+        {% endif %}
+    </div>
+
+    <div class="controls" style="margin-top:12px; justify-content:space-between; align-items:center">
+        <div class="muted">Mostrando {{ page_obj.start_index }}-{{ page_obj.end_index }} de {{ page_obj.paginator.count }} itens</div>
+        <div class="pager">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}&nome_paciente={{ nome_paciente }}&data_inicio={{ data_inicio }}&data_fim={{ data_fim }}">&laquo; Anterior</a>
+            {% else %}
+                <span class="muted">&laquo; Anterior</span>
+            {% endif %}
+
+            {% for num in page_range %}
+                {% if num == '...' %}
+                    <span>...</span>
+                {% elif num == page_obj.number %}
+                    <strong>{{ num }}</strong>
+                {% else %}
+                    <a href="?page={{ num }}&nome_paciente={{ nome_paciente }}&data_inicio={{ data_inicio }}&data_fim={{ data_fim }}">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}&nome_paciente={{ nome_paciente }}&data_inicio={{ data_inicio }}&data_fim={{ data_fim }}">Próxima &raquo;</a>
+            {% else %}
+                <span class="muted">Próxima &raquo;</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
